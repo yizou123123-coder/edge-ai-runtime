@@ -1,0 +1,43 @@
+[INFO] [Runtime] processing thread started
+[INFO] [Processing] Backend: TensorRT GPU
+[INFO] [Runtime] capture thread started
+[INFO] [Processing] Frame ID: 0, Detections: 1, Frame Age: 1256.921519 ms
+[INFO] [Capture] Elapsed time: 5.412245s
+[INFO] [Capture] Frames captured: 1050
+[INFO] [Capture] Capture FPS: 194.004515
+[INFO] [Capture] Peak_Queue_Size: 4
+[INFO] [Capture] Queue Dropped: 0
+[INFO] [Capture] Source Skipped Slots: 0
+[INFO] [Processing] Deadline Budget: 100.000000 ms
+[INFO] [Processing] Elapsed time: 5.432918s
+[INFO] [Processing] Processing FPS: 193.266325
+[INFO] [Processing] Frames processed: 1050
+[INFO] [Processing] Frame Age P50: 19.883421 ms
+[INFO] [Processing] Frame Age P95: 26.418531 ms
+[INFO] [Processing] Frame Age P99: 34.434300 ms
+[INFO] [Processing] Deadline Misses: 5
+[INFO] [Processing] Deadline Miss Rate: 0.476190%
+[INFO] [Processing] On-time Frames: 1045
+[INFO] [Processing] On-time Rate: 99.523810%
+[INFO] [Processing] Queue Drop Rate: 0.000000%
+[INFO] [Processing] Capture-to-Process P50: 16.261142 ms
+[INFO] [Processing] Capture-to-Process P95: 21.781550 ms
+[INFO] [Processing] Capture-to-Process P99: 28.406592 ms
+[INFO] [Processing] Preprocess Mean: 1.808313 ms
+[INFO] [Processing] Preprocess P50: 1.748659 ms
+[INFO] [Processing] Preprocess P95: 2.493006 ms
+[INFO] [Processing] Preprocess P99: 3.718644 ms
+[INFO] [Processing] Inference Mean: 1.399626 ms
+[INFO] [Processing] Inference P50: 1.331327 ms
+[INFO] [Processing] Inference P95: 1.828370 ms
+[INFO] [Processing] Inference P99: 2.351559 ms
+[INFO] [Processing] Postprocess Mean: 0.575967 ms
+[INFO] [Processing] Postprocess P50: 0.562196 ms
+[INFO] [Processing] Postprocess P95: 0.893909 ms
+[INFO] [Processing] Postprocess P99: 1.213203 ms
+[INFO] [P7_BENCH] frames=1000 e2e_fps=262.282924
+Collecting data...
+Generating '/tmp/nsys-report-e37e.qdstrm'
+[1/1] [0%                          ] cpu_decode_profile.nsys-rep[1/1] [0%                          ] cpu_decode_profile.nsys-rep[1/1] [=========45%                ] cpu_decode_profile.nsys-rep[1/1] [===========51%              ] cpu_decode_profile.nsys-rep[1/1] [========================100%] cpu_decode_profile.nsys-rep[1/1] [========================100%] cpu_decode_profile.nsys-rep
+Generated:
+	/home/yizou/projects/edge-ai-runtime/results/p7_7_p4/cpu_decode_profile.nsys-rep

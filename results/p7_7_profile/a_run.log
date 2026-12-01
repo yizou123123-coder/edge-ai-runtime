@@ -1,0 +1,45 @@
+[INFO] [Runtime] processing thread started
+[INFO] [Processing] Backend: TensorRT GPU
+[INFO] [Runtime] capture thread started
+[INFO] [Processing] Frame ID: 0, Detections: 1, Frame Age: 1293.294015 ms
+[INFO] [Capture] Elapsed time: 2.311764s
+[INFO] [Capture] Frames captured: 150
+[INFO] [Capture] Capture FPS: 64.885503
+[INFO] [Capture] Peak_Queue_Size: 4
+[INFO] [Capture] Queue Dropped: 0
+[INFO] [Capture] Source Skipped Slots: 0
+[INFO] [Processing] Deadline Budget: 100.000000 ms
+[INFO] [Processing] Elapsed time: 2.343599s
+[INFO] [Processing] Processing FPS: 64.004131
+[INFO] [Processing] Frames processed: 150
+[INFO] [Processing] Frame Age P50: 34.868243 ms
+[INFO] [Processing] Frame Age P95: 46.682410 ms
+[INFO] [Processing] Frame Age P99: 1292.889136 ms
+[INFO] [Processing] Deadline Misses: 6
+[INFO] [Processing] Deadline Miss Rate: 4.000000%
+[INFO] [Processing] On-time Frames: 144
+[INFO] [Processing] On-time Rate: 96.000000%
+[INFO] [Processing] Queue Drop Rate: 0.000000%
+[INFO] [Processing] Capture-to-Process P50: 28.790284 ms
+[INFO] [Processing] Capture-to-Process P95: 38.241841 ms
+[INFO] [Processing] Capture-to-Process P99: 1285.651085 ms
+[INFO] [Processing] Preprocess Mean: 1.539210 ms
+[INFO] [Processing] Preprocess P50: 1.523470 ms
+[INFO] [Processing] Preprocess P95: 1.937681 ms
+[INFO] [Processing] Preprocess P99: 2.051549 ms
+[INFO] [Processing] Inference Mean: 3.285120 ms
+[INFO] [Processing] Inference P50: 3.099718 ms
+[INFO] [Processing] Inference P95: 5.005574 ms
+[INFO] [Processing] Inference P99: 6.671158 ms
+[INFO] [Processing] Postprocess Mean: 1.333493 ms
+[INFO] [Processing] Postprocess P50: 1.266692 ms
+[INFO] [Processing] Postprocess P95: 1.635745 ms
+[INFO] [Processing] Postprocess P99: 1.780710 ms
+[INFO] [P7_BENCH] frames=100 e2e_fps=161.678682
+Collecting data...
+Generating '/tmp/nsys-report-93ea.qdstrm'
+Press Ctrl-C to stop symbol files downloading
+[99/273] Downloaded symbol information for /opt/nvidia/nsight-systems/2025.6.3/target-linux-x64/libcupti.so.13.2
+[1/1] [0%                          ] a_timeline.nsys-rep[1/1] [0%                          ] a_timeline.nsys-rep[1/1] [0%                          ] a_timeline.nsys-rep[1/1] [11%                         ] a_timeline.nsys-rep[1/1] [===22%                      ] a_timeline.nsys-rep[1/1] [======34%                   ] a_timeline.nsys-rep[1/1] [=========45%                ] a_timeline.nsys-rep[1/1] [===========50%              ] a_timeline.nsys-rep[1/1] [========================100%] a_timeline.nsys-rep[1/1] [========================100%] a_timeline.nsys-rep
+Generated:
+	/home/yizou/projects/edge-ai-runtime/results/p7_7_profile/a_timeline.nsys-rep

@@ -1,0 +1,70 @@
+--- a/src/postprocess.cpp
++++ b/src/postprocess.cpp
+@@ -3,6 +3,9 @@
+ #include <algorithm>
+ #include <algorithm>
+ #include <vector>
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
+ 
+ namespace edge_ai
+ {
+@@ -67,6 +70,7 @@
+                                         const PreprocessResult &preprocess,
+                                         float confidence_threshold, float nms_iou_threshold)
+ {
++    const auto p2_t0 = std::chrono::steady_clock::now();
+     std::vector<Detection> candidates;
+     if (output_data == nullptr || num_candidates == 0)
+     {
+@@ -113,7 +117,10 @@
+         candidates.push_back(det);
+     }
+ 
++    const auto p2_count = candidates.size();
++    const auto p2_t1 = std::chrono::steady_clock::now();
+     auto final_detections = apply_nms(candidates, nms_iou_threshold);
++    const auto p2_t2 = std::chrono::steady_clock::now();
+ 
+     const float original_w = static_cast<float>(preprocess.original_width);
+     const float original_h = static_cast<float>(preprocess.original_height);
+@@ -157,6 +164,38 @@
+         valid_detections.push_back(det);
+     }
+ 
++    const auto p2_t3 = std::chrono::steady_clock::now();
++
++    struct Stats {
++        std::size_t n = 0, candidates = 0, peak = 0;
++        double decode = 0, nms = 0, restore = 0;
++        ~Stats() {
++            if (n) std::fprintf(stderr,
++                "[P2_PROFILE] frames=%zu candidates_avg=%.2f candidates_max=%zu "
++                "decode_ms=%.6f nms_ms=%.6f restore_ms=%.6f\\n",
++                n, double(candidates)/n, peak,
++                decode/n, nms/n, restore/n);
++        }
++    };
++    static Stats stats;
++    static std::size_t seen = 0;
++    static const std::size_t warmup = [] {
++        const char* v = std::getenv("EDGE_P7_WARMUP");
++        return v ? std::size_t(std::strtoull(v, nullptr, 10)) : std::size_t(0);
++    }();
++
++    if (++seen > warmup) {
++        auto ms = [](auto a, auto b) {
++            return std::chrono::duration<double, std::milli>(b-a).count();
++        };
++        ++stats.n;
++        stats.candidates += p2_count;
++        stats.peak = std::max(stats.peak, p2_count);
++        stats.decode += ms(p2_t0, p2_t1);
++        stats.nms += ms(p2_t1, p2_t2);
++        stats.restore += ms(p2_t2, p2_t3);
++    }
++
+     return valid_detections;
+ }
+ } // namespace edge_ai

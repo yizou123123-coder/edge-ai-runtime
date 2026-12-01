@@ -1,6 +1,6 @@
 source:
   type: video
-  video_path: /home/yizou/datasets/edge-ai-runtime/test.mp4
+  video_path: data/test.mp4
   camera_index: 0
   target_fps: 30.0
 
@@ -10,7 +10,7 @@ runtime:
   deadline_ms: 100.0
 
 model:
-  path: models/yolov8n.onnx
+  path: build/cache/yolov8n_fp16.engine
   confidence_threshold: 0.25
   nms_iou_threshold: 0.45
 

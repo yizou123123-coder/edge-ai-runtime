@@ -1,7 +1,7 @@
-
 #include <edge_ai/detector.hpp>
 #include <edge_ai/preprocess.hpp>
 #include <edge_ai/postprocess.hpp>
+#include <edge_ai/ort_cpu_engine.hpp>
 
 #include <opencv2/core.hpp>
 #include <opencv2/videoio.hpp>
@@ -12,6 +12,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <memory>
 
 void require(bool ok, const std::string &message)
 {
@@ -80,9 +81,11 @@ void test_detector_thresholds(const std::string &video_path)
 
     const std::string model_path = "models/yolov8n.onnx";
 
-    edge_ai::OnnxDetector normal_detector(model_path, 0.25, 0.45);
+    edge_ai::OnnxDetector normal_detector(std::make_unique<edge_ai::OrtCpuEngine>(model_path), 0.25,
+                                          0.45);
 
-    edge_ai::OnnxDetector high_detector(model_path, 1.0, 0.45);
+    edge_ai::OnnxDetector high_detector(std::make_unique<edge_ai::OrtCpuEngine>(model_path), 1.0,
+                                        0.45);
 
     const auto normal = normal_detector.detect(frame);
 

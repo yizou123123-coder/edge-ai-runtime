@@ -49,6 +49,20 @@ if(EDGE_ENABLE_TENSORRT)
     target_link_libraries(trt_engine_smoke PRIVATE
         edge_trt_backend
     )
+
+    find_library(TENSORRT_ONNX_PARSER_LIBRARY
+        NAMES nvonnxparser
+        REQUIRED
+    )
+
+    add_executable(trt_build
+        tools/trt_build.cpp
+    )
+
+    target_link_libraries(trt_build PRIVATE
+        edge_trt_backend
+        ${TENSORRT_ONNX_PARSER_LIBRARY}
+    )
 endif()
 
 
@@ -158,6 +172,16 @@ target_link_libraries(edge_runtime_core
     PRIVATE
         yaml-cpp::yaml-cpp
 )
+# TensorRT optional backend
+if(EDGE_ENABLE_TENSORRT)
+    target_link_libraries(edge_runtime_core
+        PRIVATE edge_trt_backend
+    )
+
+    target_compile_definitions(edge_runtime_core
+        PRIVATE EDGE_ENABLE_TENSORRT=1
+    )
+endif()
 
 
 # ============================================================
@@ -316,4 +340,48 @@ if(CMAKE_CROSSCOMPILING AND CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
             )
         endif()
     endforeach()
+endif()
+
+
+# P7-E: CUDA preprocessing
+if(EDGE_ENABLE_TENSORRT)
+    enable_language(CUDA)
+    target_sources(edge_trt_backend PRIVATE
+        src/cuda_preprocess.cu
+        src/cuda_postprocess.cu
+    )
+    set_target_properties(edge_trt_backend PROPERTIES
+        CUDA_STANDARD 17
+        CUDA_STANDARD_REQUIRED ON)
+
+    add_executable(cuda_preprocess_alignment_test
+        tests/cuda_preprocess_alignment_test.cpp)
+    target_link_libraries(cuda_preprocess_alignment_test PRIVATE
+        edge_runtime_core edge_trt_backend CUDA::cudart)
+    add_test(NAME cuda_preprocess_alignment_test
+        COMMAND cuda_preprocess_alignment_test)
+    set_tests_properties(cuda_preprocess_alignment_test
+        PROPERTIES LABELS "gpu")
+
+    # CUDA postprocess correctness test
+    add_executable(cuda_postprocess_test
+        tests/cuda_postprocess_test.cpp)
+
+    target_link_libraries(cuda_postprocess_test PRIVATE
+        edge_runtime_core
+        edge_trt_backend
+        CUDA::cudart)
+
+    add_test(NAME cuda_postprocess_test
+        COMMAND cuda_postprocess_test)
+
+    set_tests_properties(cuda_postprocess_test
+        PROPERTIES LABELS gpu)
+endif()
+
+
+# P7-E: TensorRT backend needs OpenCV headers
+if(EDGE_ENABLE_TENSORRT)
+    target_include_directories(edge_trt_backend PRIVATE ${OpenCV_INCLUDE_DIRS})
+    target_link_libraries(edge_trt_backend PRIVATE ${OpenCV_LIBS})
 endif()

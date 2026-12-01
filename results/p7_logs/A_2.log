@@ -1,0 +1,38 @@
+[INFO] [Runtime] processing thread started
+[INFO] [Processing] Backend: ORT CPU
+[INFO] [Runtime] capture thread started
+[INFO] [Processing] Frame ID: 0, Detections: 1, Frame Age: 51.340404 ms
+[INFO] [Capture] Elapsed time: 39.136622s
+[INFO] [Capture] Frames captured: 1050
+[INFO] [Capture] Capture FPS: 26.829091
+[INFO] [Capture] Peak_Queue_Size: 4
+[INFO] [Capture] Queue Dropped: 0
+[INFO] [Capture] Source Skipped Slots: 0
+[INFO] [Processing] Deadline Budget: 100.000000 ms
+[INFO] [Processing] Elapsed time: 39.276950s
+[INFO] [Processing] Processing FPS: 26.733236
+[INFO] [Processing] Frames processed: 1050
+[INFO] [Processing] Frame Age P50: 208.133497 ms
+[INFO] [Processing] Frame Age P95: 296.757897 ms
+[INFO] [Processing] Frame Age P99: 357.654829 ms
+[INFO] [Processing] Deadline Misses: 1048
+[INFO] [Processing] Deadline Miss Rate: 99.809524%
+[INFO] [Processing] On-time Frames: 2
+[INFO] [Processing] On-time Rate: 0.190476%
+[INFO] [Processing] Queue Drop Rate: 0.000000%
+[INFO] [Processing] Capture-to-Process P50: 173.410646 ms
+[INFO] [Processing] Capture-to-Process P95: 249.074426 ms
+[INFO] [Processing] Capture-to-Process P99: 299.465797 ms
+[INFO] [Processing] Preprocess Mean: 3.997930 ms
+[INFO] [Processing] Preprocess P50: 3.036818 ms
+[INFO] [Processing] Preprocess P95: 9.719902 ms
+[INFO] [Processing] Preprocess P99: 11.054575 ms
+[INFO] [Processing] Inference Mean: 30.372741 ms
+[INFO] [Processing] Inference P50: 27.984618 ms
+[INFO] [Processing] Inference P95: 45.360307 ms
+[INFO] [Processing] Inference P99: 62.515822 ms
+[INFO] [Processing] Postprocess Mean: 1.494942 ms
+[INFO] [Processing] Postprocess P50: 1.414467 ms
+[INFO] [Processing] Postprocess P95: 1.795107 ms
+[INFO] [Processing] Postprocess P99: 2.638276 ms
+[INFO] [P7_BENCH] frames=1000 e2e_fps=27.013948

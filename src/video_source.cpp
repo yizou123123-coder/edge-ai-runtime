@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <edge_ai/video_source.hpp>
 #include <edge_ai/logger.hpp>
 #include <thread>
@@ -7,8 +8,9 @@
 
 namespace edge_ai
 {
-VideoSource::VideoSource(const std::string &video_path, double target_fps)
-    : video_path_(video_path), capture_(video_path), target_fps_(target_fps)
+VideoSource::VideoSource(const std::string &video_path, double target_fps, bool loop_video)
+    : video_path_(video_path), capture_(video_path), target_fps_(target_fps),
+      loop_video_(loop_video)
 {
     if (!std::isfinite(target_fps_) || target_fps_ < 0.0)
     {
@@ -20,9 +22,25 @@ bool VideoSource::is_open() const { return capture_.isOpened(); }
 
 bool VideoSource::read(cv::Mat &frame)
 {
-    if (target_fps_ == 0)
+    if (target_fps_ == 0.0)
     {
-        return capture_.read(frame);
+        // 正常读取
+        if (capture_.read(frame))
+            return true;
+
+        // 非循环模式：到 EOF 正常结束
+        if (!loop_video_ && std::getenv("EDGE_P7_BENCH") == nullptr)
+            return false;
+
+        // Benchmark 模式：回到视频开头
+        if (!capture_.set(cv::CAP_PROP_POS_FRAMES, 0))
+            throw std::runtime_error("Failed to rewind video");
+
+        // 避免空视频导致无限循环
+        if (!capture_.read(frame))
+            throw std::runtime_error("Failed to read video after rewind");
+
+        return true;
     }
 
     // 第一次读取时初始化

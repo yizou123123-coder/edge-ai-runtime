@@ -1,0 +1,43 @@
+[INFO] [Runtime] processing thread started
+[INFO] [Processing] Backend: TensorRT GPU
+[INFO] [Runtime] capture thread started
+[INFO] [Processing] Frame ID: 0, Detections: 1, Frame Age: 1007.692933 ms
+[INFO] [Capture] Elapsed time: 4.168170s
+[INFO] [Capture] Frames captured: 1050
+[INFO] [Capture] Capture FPS: 251.909122
+[INFO] [Capture] Peak_Queue_Size: 4
+[INFO] [Capture] Queue Dropped: 0
+[INFO] [Capture] Source Skipped Slots: 0
+[INFO] [Processing] Deadline Budget: 100.000000 ms
+[INFO] [Processing] Elapsed time: 4.186350s
+[INFO] [Processing] Processing FPS: 250.815133
+[INFO] [Processing] Frames processed: 1050
+[INFO] [Processing] Frame Age P50: 14.571143 ms
+[INFO] [Processing] Frame Age P95: 17.808352 ms
+[INFO] [Processing] Frame Age P99: 21.413136 ms
+[INFO] [Processing] Deadline Misses: 5
+[INFO] [Processing] Deadline Miss Rate: 0.476190%
+[INFO] [Processing] On-time Frames: 1045
+[INFO] [Processing] On-time Rate: 99.523810%
+[INFO] [Processing] Queue Drop Rate: 0.000000%
+[INFO] [Processing] Capture-to-Process P50: 11.836202 ms
+[INFO] [Processing] Capture-to-Process P95: 14.737162 ms
+[INFO] [Processing] Capture-to-Process P99: 18.130825 ms
+[INFO] [Processing] Preprocess Mean: 1.776253 ms
+[INFO] [Processing] Preprocess P50: 1.723364 ms
+[INFO] [Processing] Preprocess P95: 2.470499 ms
+[INFO] [Processing] Preprocess P99: 2.988927 ms
+[INFO] [Processing] Inference Mean: 0.954253 ms
+[INFO] [Processing] Inference P50: 0.907090 ms
+[INFO] [Processing] Inference P95: 1.286595 ms
+[INFO] [Processing] Inference P99: 1.599062 ms
+[INFO] [Processing] Postprocess Mean: 0.002242 ms
+[INFO] [Processing] Postprocess P50: 0.002004 ms
+[INFO] [Processing] Postprocess P95: 0.003727 ms
+[INFO] [Processing] Postprocess P99: 0.005270 ms
+[INFO] [P7_BENCH] frames=1000 e2e_fps=344.225635
+Collecting data...
+Generating '/tmp/nsys-report-4b7d.qdstrm'
+[1/1] [0%                          ] gpu_decode_profile.nsys-rep[1/1] [0%                          ] gpu_decode_profile.nsys-rep[1/1] [====28%                     ] gpu_decode_profile.nsys-rep[1/1] [===========50%              ] gpu_decode_profile.nsys-rep[1/1] [========================100%] gpu_decode_profile.nsys-rep[1/1] [========================100%] gpu_decode_profile.nsys-rep
+Generated:
+	/home/yizou/projects/edge-ai-runtime/results/p7_7_p4/gpu_decode_profile.nsys-rep

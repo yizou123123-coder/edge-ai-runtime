@@ -5,3 +5,24 @@
 /third_party/onnxruntime
 /third_party/onnxruntime-linux-*/
 /third_party/*.tgz
+# P7 development backups
+*.bak
+*.p7bak
+
+# Python cache
+__pycache__/
+*.pyc
+
+# NVIDIA profiling artifacts
+*.nsys-rep
+*.sqlite
+*.qdrep
+
+# TensorRT generated engines
+*.engine
+*.plan
+
+# Local datasets and test caches
+/data/*.mp4
+/data/*.avi
+/.pytest_cache/

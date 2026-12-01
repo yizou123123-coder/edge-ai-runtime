@@ -52,7 +52,22 @@ struct InferenceConfig
     int intra_op_threads{0};
 };
 
-// 5. 总配置
+struct PreprocessConfig
+{
+    std::string device{"cpu"};
+};
+
+struct PostprocessConfig
+{
+    std::string device{"auto"};
+};
+
+struct OptimizationConfig
+{
+    bool cuda_graph{true};
+};
+
+// 总配置
 struct RuntimeConfig
 {
     SourceConfig source{};
@@ -60,6 +75,9 @@ struct RuntimeConfig
     ModelConfig model{};
     DisplayConfig display{};
     InferenceConfig intra_op{};
+    PreprocessConfig preprocess{};
+    PostprocessConfig postprocess{};
+    OptimizationConfig optimization{};
 };
 
 } // namespace edge_ai

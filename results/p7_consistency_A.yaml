@@ -1,0 +1,20 @@
+source:
+  type: video
+  video_path: "/home/yizou/datasets/edge-ai-runtime/test.mp4"
+  camera_index: 0
+  target_fps: 0
+
+runtime:
+  queue_capacity: 4
+  queue_policy: blocking
+  deadline_ms: 100.0
+
+model:
+  path: "/home/yizou/projects/edge-ai-runtime/models/yolov8n.onnx"
+  confidence_threshold: 0.25
+  nms_iou_threshold: 0.45
+
+display:
+  enabled: false
+intra_op:
+  intra_op_threads: 12

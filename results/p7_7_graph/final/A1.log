@@ -1,0 +1,38 @@
+[INFO] [Runtime] processing thread started
+[INFO] [Processing] Backend: TensorRT GPU
+[INFO] [Runtime] capture thread started
+[INFO] [Processing] Frame ID: 0, Detections: 1, Frame Age: 368.595860 ms
+[INFO] [Capture] Elapsed time: 7.016165s
+[INFO] [Capture] Frames captured: 1050
+[INFO] [Capture] Capture FPS: 149.654396
+[INFO] [Capture] Peak_Queue_Size: 4
+[INFO] [Capture] Queue Dropped: 0
+[INFO] [Capture] Source Skipped Slots: 0
+[INFO] [Processing] Deadline Budget: 100.000000 ms
+[INFO] [Processing] Elapsed time: 7.045438s
+[INFO] [Processing] Processing FPS: 149.032605
+[INFO] [Processing] Frames processed: 1050
+[INFO] [Processing] Frame Age P50: 33.113564 ms
+[INFO] [Processing] Frame Age P95: 47.953601 ms
+[INFO] [Processing] Frame Age P99: 68.759772 ms
+[INFO] [Processing] Deadline Misses: 5
+[INFO] [Processing] Deadline Miss Rate: 0.476190%
+[INFO] [Processing] On-time Frames: 1045
+[INFO] [Processing] On-time Rate: 99.523810%
+[INFO] [Processing] Queue Drop Rate: 0.000000%
+[INFO] [Processing] Capture-to-Process P50: 27.258103 ms
+[INFO] [Processing] Capture-to-Process P95: 39.627835 ms
+[INFO] [Processing] Capture-to-Process P99: 59.632426 ms
+[INFO] [Processing] Preprocess Mean: 1.693170 ms
+[INFO] [Processing] Preprocess P50: 1.544613 ms
+[INFO] [Processing] Preprocess P95: 2.580606 ms
+[INFO] [Processing] Preprocess P99: 4.234503 ms
+[INFO] [Processing] Inference Mean: 3.043993 ms
+[INFO] [Processing] Inference P50: 2.775610 ms
+[INFO] [Processing] Inference P95: 4.569216 ms
+[INFO] [Processing] Inference P99: 7.421953 ms
+[INFO] [Processing] Postprocess Mean: 1.456493 ms
+[INFO] [Processing] Postprocess P50: 1.376814 ms
+[INFO] [Processing] Postprocess P95: 1.884552 ms
+[INFO] [Processing] Postprocess P99: 2.574510 ms
+[INFO] [P7_BENCH] frames=1000 e2e_fps=160.659125

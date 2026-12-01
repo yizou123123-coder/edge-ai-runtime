@@ -26,12 +26,15 @@ class Runtime
                      QueuePolicy policy = QueuePolicy::Blocking, std::size_t queue_capacity = 4,
                      std::string model_path = "models/yolov8n.onnx", double deadline_ms = 100.0,
                      double confidence_threshold = 0.25, double nms_iou_threshold = 0.45,
-                     bool display_enabled = false, int intra_op_threads = 0);
+                     bool display_enabled = false, int intra_op_threads = 0,
+                     bool cuda_preprocess = false, bool gpu_decode = true, bool cuda_graph = true);
 
     ~Runtime();
 
     bool start();
+
     void stop();
+
     void join();
 
     int exit_code() const;
@@ -59,16 +62,26 @@ class Runtime
 
     // 是否开始的flag
     bool started_{false};
-    // onnx
+
+    // ORT:onnx / TRT:engine
     std::string model_path_;
 
     double deadline_ms_{100.0};
+
     double confidence_threshold_{0.25};
+
     double nms_iou_threshold_{0.45};
 
     bool display_enabled_{false};
 
     int intra_op_threads_{0};
+
+    bool cuda_preprocess_{false};
+
+    // 是否用gpu进行后处理结束后，再D2H
+    bool gpu_decode_{true};
+
+    bool cuda_graph_{true};
 
     // 仅供显示使用，不影响原 FrameQueue
     BlockingQueue<InferenceResult> display_queue_{1, QueuePolicy::LatestFrame};

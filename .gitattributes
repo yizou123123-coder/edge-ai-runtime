@@ -1,0 +1,6 @@
+
+# Preserve generated benchmark and profiling artifacts
+results/**/*.log -whitespace
+results/**/*.txt -whitespace
+results/**/*.csv -whitespace
+results/**/*.patch -whitespace

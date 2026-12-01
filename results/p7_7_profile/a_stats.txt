@@ -1,0 +1,144 @@
+Generating SQLite file results/p7_7_profile/a_timeline.sqlite from results/p7_7_profile/a_timeline.nsys-rep
+Processing [results/p7_7_profile/a_timeline.sqlite] with [/opt/nvidia/nsight-systems/2025.6.3/host-linux-x64/reports/cuda_gpu_kern_sum.py]...
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+      7.7          7072969       1200    5894.1    4924.0      4445    384677      11006.9  sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warp…
+      5.2          4841023        900    5378.9    4924.0      4509    369264      12147.1  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x…
+      5.0          4614879        300   15382.9   17331.5      7163    843604      48253.8  sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warp…
+      4.9          4497350        600    7495.6    6332.0      6043    381128      19071.6  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x…
+      4.5          4200984        150   28006.6   27947.0     27724     33383        475.4  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x…
+      4.2          3880186        150   25867.9   23343.0     23055    399675      30726.5  __myl_ConcSigmSlicSlicAddSubSubAddMulConcMulConcCast_0x25a46d850f32e61e38bd49dcb129c0c5
+      3.9          3592238        150   23948.3   23870.5     23566     24686        247.5  sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_war…
+      3.6          3349604        450    7443.6    7451.0      6875      8570        209.6  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x64_sta…
+      3.4          3111990        450    6915.5    5819.5      5404      9913       1710.7  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1…
+      2.5          2346978        450    5215.5    5212.0      4764      5628         95.7  sm50_xmma_pooling_max_nhwc_FP16FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_3D_execute_kernel_trt
+      2.2          2051111        150   13674.1   13622.0     12119     18003        572.4  edge_ai::fused_letterbox(const unsigned char *, float *, int, int, int, int, int, int)
+      2.0          1836511        150   12243.4    8122.0      8058    617434      49746.2  __myl_ConcReshTranMaxrSubExpSumDivMul_0x167874ad9209042edf69a030f063bddd
+      2.0          1807438        450    4016.5    3453.0      3357    245867      11428.4  __myl_Silu_0xb444c6615ee66a45b149c29ce8d02316
+      1.9          1784203        150   11894.7   11831.0     11447     13558        314.5  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x32_sta…
+      1.9          1729037        150   11526.9   10072.0      8666    169347      13100.8  __myl_CastConc_0x695f6248810ce58a81254d1e3c0fd06c
+      1.8          1709141        150   11394.3   10520.0     10072     30825       2595.1  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x…
+      1.7          1610685        150   10737.9    9033.5      7099     17299       3625.5  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x…
+      1.7          1594505        300    5315.0    5292.0      2654      8665       2532.5  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x32_sta…
+      1.7          1577254        450    3505.0    3453.0      3230      5595        294.9  sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x64x32_stage5_warpsize2x2x1_tensor16x8x16_execute_…
+      1.7          1564880        300    5216.3    5052.0      4732      8506        609.8  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x…
+      1.7          1543068        450    3429.0    3389.0      3229      5052        203.0  sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16_execute_k…
+      1.6          1495992        150    9973.3    9913.0      9497     14006        380.7  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x16_sta…
+      1.6          1454587        300    4848.6    4860.5      3645      7482       1052.1  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1…
+      1.3          1198451        150    7989.7    7994.0      7578      8666        193.5  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x32_sta…
+      1.2          1091170        150    7274.5    4765.0      4605    376587      30356.9  sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_execute_k…
+      1.1          1055001        150    7033.3    6907.0      6715      8858        438.2  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x…
+      1.1          1041319        300    3471.1    3741.5      1886      5276       1507.7  sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warps…
+      1.1          1029935        150    6866.2    6843.0      6683      7131         86.6  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1…
+      1.1           982108        300    3273.7    3294.0      3069      3773        120.6  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x…
+      1.0           969278        300    3230.9    2718.0      2590    157644       8945.1  __myl_Silu_0xeec3cde7f17ca3c43b57898c8fef5365
+      1.0           964569        750    1286.1    1248.0      1215      1759         68.5  __myl_Silu_0xf192e1790dbee9beca1b1f1fb740f244
+      1.0           922764        150    6151.8    6108.0      6011      6971        114.9  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x…
+      1.0           890769        450    1979.5    1951.0      1918      2494         60.0  __myl_Silu_0xb2c19855ddfe0a01ee7f7b3955f2873f
+      0.9           874209        150    5828.1    5788.0      5660      7354        194.2  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x…
+      0.9           825600        150    5504.0    5468.0      5308      6171        148.2  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_sta…
+      0.9           807923        150    5386.2    5340.0      5148     10073        402.4  sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x16_sta…
+      0.8           751639        150    5010.9    3485.0      3421    232182      18673.0  __myl_Silu_0xe6d09d805c76580ccdf4a4dfae1d2646
+      0.8           712073        150    4747.2    4733.0      4636      5020         64.8  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x…
+      0.8           698533        150    4656.9    4605.0      4509      5916        166.7  sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_tensor16x8x16_execute_…
+      0.8           696002        150    4640.0    4636.0      4509      5148         83.7  __myl_Silu_0xa8891c32bc9d45372ea34e79fe65b5c9
+      0.7           685610        150    4570.7    4317.0      4188      7163        716.2  __myl_Silu_0x07cfa4a6df7d5310ca6c6a83c72c7b67
+      0.7           648637        150    4324.2    4317.0      4221      4509         45.9  __myl_Silu_0xfed88129a5e96c207522d5a838fde69b
+      0.7           617760        300    2059.2    2047.0      1950      3614        116.1  __myl_SiluAdd_0xd79b353d2720b3a51f17daa3366f3b92
+      0.7           607075        150    4047.2    3933.0      3485      6171        424.1  sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x64x32_stage3_warpsize2x2x1_tensor16x8x16_execute_k…
+      0.7           602176        150    4014.5    3613.0      3421      6523        889.9  __myl_Silu_0x88d3b20109600ba189c757c8a0dbee63
+      0.7           600931        300    2003.1    1983.0      1918      3262        100.4  __myl_Silu_0x0c969b478bcdb91d0108bf8d452c9832
+      0.6           580017        450    1288.9    1248.0      1215      1662         61.8  __myl_Silu_0xdea4602ac1a073e32d3122d3f2946c38
+      0.6           578225        450    1284.9    1279.0      1215      2142         70.4  __myl_Silu_0x262e604a8f6a52b3c1da78461fdec663
+      0.6           572352        150    3815.7    3773.0      3709      4061         92.7  sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16_execute_…
+      0.6           570037        150    3800.2    3805.0      3710      4317         60.5  __myl_SiluSpli_0xb7c2af894bdbc406596ba60866d3d6fa
+      0.6           541549        150    3610.3    3613.0      3549      4093         55.4  __myl_SiluAdd_0x82a3b1d5fc613642f6e6531fed3f7706
+      0.6           523588        150    3490.6    3485.0      3422      3837         61.1  __myl_MoveResi_0x8527b4dbc6e1fe234a11c6525cf75b90
+      0.6           521535        150    3476.9    3454.0      3389      3933         53.5  __myl_Silu_0x95731b2663a6f53d17d7d7337188aa4e
+      0.4           411858        300    1372.9    1375.0      1279      1599         52.7  __myl_SiluSpli_0xed043dd9f06ff91b4e9ea19e8f717dd8
+      0.4           400979        150    2673.2    2654.0      2590      3613        118.4  __myl_MoveResi_0x03177b6fb47f61a5da4b4ecb1d00b15f
+      0.4           395452        300    1318.2    1311.0      1247      1983         77.2  __myl_SiluAdd_0x217e26c2567a458a4ed869761b303ad3
+      0.4           383174        150    2554.5    2430.0      2174      4828        397.7  sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1…
+      0.4           329484        150    2196.6    2175.0      2111      2462         55.7  __myl_SiluSpli_0xef9ee2b781381d18f109af5b0f66f167
+      0.4           327890        150    2185.9    2175.0      2110      2367         37.7  __myl_SiluSpli_0x715b72b8afb90efa8004c0ecb8b8dca7
+      0.3           318046        150    2120.3    2046.5      1982     12375        844.2  __myl_Silu_0xaff024eadef7d3934ff79429f45fe4cd
+      0.3           307806        150    2052.0    2046.0      1982      2239         56.2  __myl_Silu_0x7490e8e54d10cbb9c28c915c3946c34a
+      0.3           305449        150    2036.3    2015.0      1982      2238         42.4  __myl_Silu_0xe9a269a7aa2ce1a68890998615311d1b
+      0.3           297957        300     993.2     960.0       927      1215         57.6  __myl_SiluSpli_0x6dafc1d007528176d5a03983867dfc4d
+      0.3           286254        300     954.2     943.5       863      1151         60.0  __myl_Silu_0x4b4ef13ceca81b0486ec19fb3528bb7e
+      0.3           284730        300     949.1     943.5       863      1151         54.4  __myl_Silu_0x979c8e80ca78711bed57a26423c3a19b
+      0.3           240052        150    1600.3    1503.0      1407      5180        336.3  __myl_Silu_0xec9f1d746e3f3fe6ef85adace1f34ea6
+      0.2           227481        150    1516.5    1503.0      1439      1727         45.3  __myl_Silu_0xd20f3ba43f4bcc758c28e07ee246531e
+      0.2           210406        150    1402.7    1407.0      1343      1599         38.6  __myl_SiluSpli_0x5e9be80696a6e1a99040a47fe3cc1ebf
+      0.2           210118        150    1400.8    1343.0      1279      8154        561.6  __myl_Silu_0x42cdaae227bae60100064f916c7a67c1
+      0.2           200044        150    1333.6    1327.5      1279      2206         77.3  __myl_Silu_0x2068476749c2c26f3cad87c592df0906
+      0.2           149104        150     994.0     991.0       927      1183         46.5  __myl_Silu_0x7aa4f8b080a5b029d4bbcf37a2dfd17d
+      0.2           148784        150     991.9     991.0       927      1183         43.8  __myl_SiluAdd_0x97e7adda5fe9e86045970f3d202b102b
+      0.1           119113        150     794.1     768.0       704      1567         94.0  __myl_Slic_0x1aa617ec8345713fbd5ccd29a1618547
+      0.1           115881        150     772.5     767.0       703      1119         51.7  __myl_Silu_0x4f9cc112a92e626e7f3b5a5c9099aec1
+      0.1           115339        150     768.9     767.0       703       928         40.5  __myl_Silu_0x9c04b6249c2fb2f9110105d249e59acb
+      0.1           109115        150     727.4     704.0       639      1407         72.8  __myl_Silu_0x61d4fefe94a12d5ee0e713225fd696a8
+      0.1           107508        150     716.7     704.0       640      1055         43.3  __myl_Silu_0xf694a91db2b1fc5c65c542dd5888c59c
+
+Processing [results/p7_7_profile/a_timeline.sqlite] with [/opt/nvidia/nsight-systems/2025.6.3/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]...
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Operation
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     59.1         71373744    151  472673.8  465163.0    432450    849296      43535.5  [CUDA memcpy Host-to-Device]
+     40.9         49316553    151  326599.7  311707.0      2079    822148      66971.5  [CUDA memcpy Device-to-Host]
+      0.0            27116      2   13558.0   13558.0      8570     18546       7054.1  [CUDA memset]
+
+Processing [results/p7_7_profile/a_timeline.sqlite] with [/opt/nvidia/nsight-systems/2025.6.3/host-linux-x64/reports/cuda_api_sum.py]...
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)    Med (ns)   Min (ns)  Max (ns)   StdDev (ns)                        Name
+ --------  ---------------  ---------  ----------  ----------  --------  ---------  -----------  ------------------------------------------------
+     49.6        504564925          8  63070615.6    223454.0      1111  503358016  177903014.1  cudaFree
+     18.7        189943654      19050      9970.8      6638.0      4145    2711466      27187.5  cuLaunchKernelEx
+     15.9        162003169        302    536434.3    291157.5       691    2287555     565743.7  cudaMemcpyAsync
+      8.5         86298596        307    281102.9      6627.0      1011     876627     288515.0  cudaStreamSynchronize
+      1.9         19328571          1  19328571.0  19328571.0  19328571   19328571          0.0  cudaMallocAsync_v11020
+      1.4         14570701         33    441536.4    471748.0    149944     714809     144539.4  cuModuleLoadFatBinary
+      1.1         11476862         53    216544.6    170718.0     81575    1122163     167934.9  cuModuleLoadData
+      0.7          6762462          1   6762462.0   6762462.0   6762462    6762462          0.0  cudaHostAlloc
+      0.6          6268471        150     41789.8     31656.5     17010     730678      60222.0  cudaLaunchKernel
+      0.3          2910219        301      9668.5      8109.0      3594      48436       5696.1  cudaEventRecord
+      0.2          2373616          5    474723.2    402757.0    382634     779966     170888.1  cudaMalloc
+      0.2          1985078         86     23082.3     14372.0      7138     188709      22427.6  cuModuleUnload
+      0.1          1472190       1800       817.9       590.0       240       3664        544.4  cuEventRecord
+      0.1          1468474          1   1468474.0   1468474.0   1468474    1468474          0.0  cudaFreeHost
+      0.1          1453334       1950       745.3       531.0       280      54733       1322.6  cuStreamWaitEvent
+      0.1          1216522         10    121652.2      6357.5       941    1158345     364329.5  cudaStreamCreate
+      0.1          1169917          3    389972.3      2433.0       550    1166934     672869.2  cudaOccupancyAvailableDynamicSMemPerBlock_v10200
+      0.1          1053183          3    351061.0     37103.0       341    1015739     575921.4  cudaMemsetAsync
+      0.0           343129        150      2287.5      1962.5      1201       8189       1047.8  cudaStreamIsCapturing_v10000
+      0.0           168718        474       355.9       270.0        80      11013        540.3  cuGetProcAddress_v2
+      0.0           108037        150       720.2       601.0       271       3494        464.1  cuKernelGetName
+      0.0            88283          1     88283.0     88283.0     88283      88283          0.0  cuLibraryLoadData
+      0.0            64334          1     64334.0     64334.0     64334      64334          0.0  cuMemcpyAsync
+      0.0            33014         63       524.0       541.0        80       1171        253.3  cuFuncGetModule
+      0.0            31797         10      3179.7      4094.5       771       4536       1588.6  cudaStreamDestroy
+      0.0            19684         51       386.0       281.0       230       2443        424.1  cudaOccupancyMaxActiveClusters_v11070
+      0.0             9040          5      1808.0      1112.0       390       3514       1576.5  cudaEventDestroy
+      0.0             8840         13       680.0       170.0       110       6478       1746.1  cuEventCreate
+      0.0             8570          1      8570.0      8570.0      8570       8570          0.0  cuInit
+      0.0             7038          1      7038.0      7038.0      7038       7038          0.0  cuStreamCreate
+      0.0             5856          1      5856.0      5856.0      5856       5856          0.0  cudaFreeAsync_v11020
+      0.0             5796          2      2898.0      2898.0      1031       4765       2640.3  cudaEventCreate
+      0.0             5026          1      5026.0      5026.0      5026       5026          0.0  cudaDeviceSynchronize
+      0.0             4706          3      1568.7       471.0       160       4075       2176.1  cuModuleGetLoadingMode
+      0.0             4556          2      2278.0      2278.0      1963       2593        445.5  cuCtxSetCurrent
+      0.0             4496          3      1498.7       581.0       270       3645       1865.3  cudaEventCreateWithFlags
+      0.0             3574          1      3574.0      3574.0      3574       3574          0.0  cudaStreamWaitEvent
+      0.0             3054         13       234.9       201.0        90        541        135.0  cuEventDestroy_v2
+      0.0             2373          1      2373.0      2373.0      2373       2373          0.0  cuStreamSynchronize
+      0.0             1992          1      1992.0      1992.0      1992       1992          0.0  cuStreamDestroy_v2
+      0.0              841          1       841.0       841.0       841        841          0.0  cuLibraryGetKernel
+      0.0              520          1       520.0       520.0       520        520          0.0  cudaGetDeviceProperties_v12000
+

@@ -40,7 +40,7 @@ template <typename T> class BlockingQueue
         if (policy_ == QueuePolicy::Blocking)
         {
             // 如果队列现在已经关闭，或者队列还有空间，我就继续；没有空间则producer等待
-            // 当 Lambda 返回 false，线程就乖乖在原地睡觉；当 Lambda 返回 true
+            // 当 Lambda 返回 false，线程在原地休眠；当 Lambda 返回 true
             // 时，线程才会停止等待、被放行
             not_full_.wait(lock,
                            // 放行条件

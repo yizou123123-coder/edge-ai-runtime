@@ -23,8 +23,9 @@ struct DetectionTiming
 class OnnxDetector
 {
   public:
-    explicit OnnxDetector(const std::string &model_path, double confidence_threshold = 0.25,
-                          double nms_iou_threshold = 0.45, int intra_op_threads = 0);
+    explicit OnnxDetector(std::unique_ptr<IInferenceEngine> engine,
+                          double confidence_threshold = 0.25, double nms_iou_threshold = 0.45,
+                          bool cuda_preprocess = false, bool gpu_decode = true);
 
     std::vector<Detection> detect(const cv::Mat &frame, DetectionTiming *timing = nullptr);
 
@@ -33,6 +34,8 @@ class OnnxDetector
 
     double confidence_threshold_{0.25};
     double nms_iou_threshold_{0.45};
+    bool cuda_preprocess_{false};
+    bool gpu_decode_{false};
 };
 
 } // namespace edge_ai

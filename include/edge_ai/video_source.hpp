@@ -14,7 +14,8 @@ class VideoSource : public FrameSource
 {
   public:
     // explicit：修饰构造函数，只允许显示转换（单参数构造函数常用）
-    explicit VideoSource(const std::string &video_path, double target_fps = 0.0);
+    explicit VideoSource(const std::string &video_path, double target_fps = 0.0,
+                         bool loop_video = false);
 
     bool is_open() const override;
     bool read(cv::Mat &frame) override;
@@ -38,6 +39,8 @@ class VideoSource : public FrameSource
     std::uint64_t emitted_frames_{0}; // 已发帧计数器
 
     std::uint64_t skipped_slots_{0}; // 跳帧数量
+
+    bool loop_video_{false};
 };
 
 } // namespace edge_ai

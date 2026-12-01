@@ -53,6 +53,22 @@ void validate_config(const RuntimeConfig &config)
 
 void validate_startup_config(const RuntimeConfig &config)
 {
+    if (config.preprocess.device != "cpu" && config.preprocess.device != "cuda")
+    {
+        throw std::invalid_argument("preprocess.device must be cpu or cuda");
+    }
+
+    if (config.postprocess.device != "auto" && config.postprocess.device != "cpu" &&
+        config.postprocess.device != "cuda")
+    {
+        throw std::invalid_argument("postprocess.device must be auto, cpu or cuda");
+    }
+
+    if (config.postprocess.device == "cuda" && config.preprocess.device != "cuda")
+    {
+        throw std::invalid_argument("CUDA postprocessing requires CUDA preprocessing");
+    }
+
     if (config.source.type == SourceType::Video && config.source.video_path.empty())
     {
         throw std::invalid_argument("Video path error");
@@ -71,6 +87,15 @@ RuntimeConfig load_config(const std::string &path)
 
     // 2. 创建配置对象
     RuntimeConfig config{};
+
+    if (root["preprocess"] && root["preprocess"]["device"])
+        config.preprocess.device = root["preprocess"]["device"].as<std::string>();
+
+    if (root["postprocess"] && root["postprocess"]["device"])
+        config.postprocess.device = root["postprocess"]["device"].as<std::string>();
+
+    if (root["optimization"] && root["optimization"]["cuda_graph"])
+        config.optimization.cuda_graph = root["optimization"]["cuda_graph"].as<bool>();
 
     // 3. 读取输入源类型
     const std::string source_type = root["source"]["type"].as<std::string>();
@@ -172,8 +197,6 @@ RuntimeConfig load_config(const std::string &path)
         }
     }
 
-    validate_config(config);
-
     // 10. InferenceConfig 字段映射
     const YAML::Node inference_node = root["inference"];
 
@@ -185,7 +208,17 @@ RuntimeConfig load_config(const std::string &path)
         }
     }
 
-    // 11. 返回配置
+    // 支持 intra_op 分组，兼容旧 inference 分组
+    const YAML::Node intra_op_node = root["intra_op"];
+
+    if (intra_op_node && intra_op_node["intra_op_threads"])
+    {
+        config.intra_op.intra_op_threads = intra_op_node["intra_op_threads"].as<int>();
+    }
+
+    // 所有参数读取完成后再校验
+    validate_config(config);
+
     return config;
 }
 
