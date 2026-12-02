@@ -32,14 +32,28 @@ jobs:
           set -euo pipefail
 
           curl -fL --retry 3 \
-            "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz" \
-            -o /tmp/ort.tgz
+            "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ORT_VERSION}/microsoft.ml.onnxruntime.${ORT_VERSION}.nupkg" \
+            -o /tmp/ort.zip
 
-          tar -xzf /tmp/ort.tgz -C /tmp
-          mkdir -p third_party
+          unzip -q /tmp/ort.zip -d /tmp/ort
 
-          mv "/tmp/onnxruntime-linux-x64-${ORT_VERSION}" \
-             third_party/onnxruntime
+          mkdir -p third_party/onnxruntime/include
+          mkdir -p third_party/onnxruntime/lib
+
+          cp -a /tmp/ort/build/native/include/. \
+            third_party/onnxruntime/include/
+
+          cp -a /tmp/ort/runtimes/linux-x64/native/. \
+            third_party/onnxruntime/lib/
+
+          cd third_party/onnxruntime/lib
+
+          if [ ! -e libonnxruntime.so.1 ]; then
+            ln -s libonnxruntime.so libonnxruntime.so.1
+          fi
+
+          test -f ../include/onnxruntime_cxx_api.h
+          test -f libonnxruntime.so
 
       - name: Configure and build
         run: ./scripts/build.sh x86-release
