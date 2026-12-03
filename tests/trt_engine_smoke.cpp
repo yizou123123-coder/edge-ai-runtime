@@ -54,7 +54,7 @@ int main(int argc, char **argv)
 
         const bool finite = std::all_of(output.begin(), output.end(),
                                         [](float value) { return std::isfinite(value); });
-                                        
+
         std::ofstream out_file(argv[3], std::ios::binary);
 
         if (!out_file)
@@ -69,7 +69,6 @@ int main(int argc, char **argv)
         {
             throw std::runtime_error("Failed to save output.bin");
         }
-
 
         if (!finite)
         {

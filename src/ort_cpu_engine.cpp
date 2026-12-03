@@ -59,14 +59,16 @@ std::vector<float> OrtCpuEngine::infer(const std::vector<float> &input)
     // ONNX Runtime 能识别和使用的输入对象：
     // tensor_data：真正的 float 数据  input_shape：按 [1,3,640,640] 维度解释数据
     // MemoryInfo：描述输入数据所在的内存
-    auto input_tensor = Ort::Value::CreateTensor<float>(memory_info, writable_input.data(), writable_input.size(),
-                                                        input_shape.data(), input_shape.size());
+    auto input_tensor =
+        Ort::Value::CreateTensor<float>(memory_info, writable_input.data(), writable_input.size(),
+                                        input_shape.data(), input_shape.size());
 
     // 创建 input_names 和 output_names
     const char *input_names[] = {input_name_.c_str()};
     const char *output_names[] = {output_name_.c_str()};
 
-    auto outputs = session_.Run(Ort::RunOptions{nullptr}, input_names, &input_tensor, 1, output_names, 1);
+    auto outputs =
+        session_.Run(Ort::RunOptions{nullptr}, input_names, &input_tensor, 1, output_names, 1);
 
     if (outputs.size() != 1)
     {
